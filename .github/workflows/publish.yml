@@ -1,9 +1,8 @@
-name: Publish
+name: Release
 
 on:
   push:
-    tags:
-      - 'v*'
+    branches: [master]
   workflow_dispatch:
 
 permissions:
@@ -11,7 +10,7 @@ permissions:
 
 jobs:
   test:
-    name: Test before publish
+    name: Test before release
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -41,15 +40,20 @@ jobs:
       - name: Build
         run: pnpm run build
 
-  publish-npm:
-    name: Publish to npm
+  release:
+    name: Semantic release
     runs-on: ubuntu-latest
     needs: test
     permissions:
-      contents: read
+      contents: write
+      issues: write
+      pull-requests: write
       id-token: write
+      packages: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: pnpm/action-setup@v4
 
@@ -65,40 +69,26 @@ jobs:
       - name: Build
         run: pnpm run build
 
-      - name: Publish to npm
-        run: pnpm publish --no-git-checks --provenance
+      - name: Release
+        id: semantic
+        uses: cycjimmy/semantic-release-action@v4
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_PROVENANCE: true
 
-  publish-github-packages:
-    name: Publish to GitHub Packages
-    runs-on: ubuntu-latest
-    needs: test
-    permissions:
-      contents: read
-      packages: write
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: pnpm/action-setup@v4
-
-      - uses: actions/setup-node@v4
+      - name: Setup Node for GitHub Packages
+        if: steps.semantic.outputs.new_release_published == 'true'
+        uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: pnpm
           registry-url: 'https://npm.pkg.github.com'
           scope: '@khulnasoft-bot'
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Build
-        run: pnpm run build
-
-      - name: Scope package name for GitHub Packages
-        run: npm pkg set name='@khulnasoft-bot/trivali'
-
       - name: Publish to GitHub Packages
-        run: pnpm publish --no-git-checks --registry https://npm.pkg.github.com
+        if: steps.semantic.outputs.new_release_published == 'true'
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm pkg set name='@khulnasoft-bot/trivali'
+          npm publish --no-git-checks --registry https://npm.pkg.github.com
