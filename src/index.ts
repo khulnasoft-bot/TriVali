@@ -130,6 +130,17 @@ export {
 };
 
 export type {
+  StandardSchema,
+  StandardSchemaProps,
+  StandardResult,
+  StandardSuccessResult,
+  StandardFailureResult,
+  StandardIssue,
+  StandardPathSegment,
+  StandardTypes,
+} from './standardSchema';
+
+export type {
   CreateErrorOptions,
   TestContext,
   TestFunction,

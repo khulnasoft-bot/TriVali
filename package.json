@@ -2,15 +2,30 @@
   "name": "trivali",
   "version": "1.0.0",
   "description": "Dead simple Object schema validation",
-  "main": "lib/index.js",
-  "module": "lib/index.esm.js",
-  "runkitExampleFilename": "./runkit-example.js",
+  "main": "./lib/index.cjs",
+  "module": "./lib/index.mjs",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.mjs",
+      "require": "./lib/index.cjs",
+      "default": "./lib/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib"
+  ],
+  "sideEffects": false,
   "scripts": {
     "test": "pnpm lint && pnpm testonly",
     "testonly": "vitest run",
     "test-sync": "vitest run --project sync",
     "tdd": "vitest --project async",
     "lint": "eslint src test",
+    "typecheck": "tsc --noEmit",
+    "format:check": "prettier --check \"src/**/*.{ts,js}\" \"test/**/*.{ts,js}\" \"*.{json,md,yml,yaml,mjs,ts}\"",
     "precommit": "lint-staged",
     "toc": "doctoc README.md --github",
     "release": "rollout",
@@ -21,9 +36,12 @@
     "type": "git",
     "url": "git+https://github.com/khulnasoft-bot/trivali.git"
   },
-  "author": {
-    "name": "@monasticpanic Jason Quense"
-  },
+  "author": "KhulnaSoft",
+  "contributors": [
+    {
+      "name": "@monasticpanic Jason Quense"
+    }
+  ],
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/khulnasoft-bot/trivali/issues"

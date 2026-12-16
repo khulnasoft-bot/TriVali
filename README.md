@@ -35,6 +35,7 @@
 | **Async Support** | ✅ | 🚀 Non-blocking | 🎯 Type Inference |
 | **Custom Methods** | ✅ | 🛠️ Extensible | 🔧 Developer Friendly |
 | **Error Handling** | ✅ | 📍 Detailed Messages | 🎨 Rich Metadata |
+| **Standard Schema v1** | ✅ | 🤝 Interop-ready | 🧩 `~standard` support |
 
 ---
 
@@ -176,6 +177,7 @@ let parsedUser = await userSchema.validate(
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
+- [🤝 **Standard Schema (v1)**](#-standard-schema-v1)
 - [🏗️ **Schema Basics**](#-schema-basics)
   - [**📋 Core Concepts**](#-core-concepts)
   - [**🔄 Parsing: Transforms**](#-parsing-transforms)
@@ -265,6 +267,29 @@ let parsedUser = await userSchema.validate(
     - [**🎯 Object Schema Methods**](#-object-schema-methods)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
+---
+
+## 🤝 **Standard Schema (v1)**
+
+TriVali schemas implement the [Standard Schema v1](https://github.com/standard-schema/standard-schema) interface via the `~standard` property, so they work with tools that accept Standard Schema validators.
+
+```typescript
+import { object, string } from 'trivali';
+
+const schema = object({ name: string().required() });
+
+// Standard Schema v1 interface
+const result = await schema['~standard'].validate({ name: 'Ada' });
+
+if (result.issues) {
+  // Validation failed: result.issues contains Standard Schema issues
+} else {
+  // Validation succeeded: result.value is the parsed output
+}
+```
+
+TriVali also exports the Standard Schema types (`StandardSchema`, `StandardResult`, `StandardIssue`, etc.) for TypeScript consumers.
 
 ---
 

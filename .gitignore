@@ -78,3 +78,4 @@ $RECYCLE.BIN/
 # Ignore build files
 lib/
 es/
+dist/

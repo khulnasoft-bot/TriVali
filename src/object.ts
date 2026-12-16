@@ -1,5 +1,5 @@
 // @ts-ignore
-import { getter, normalizePath, join } from 'property-expr';
+import expr from 'property-expr';
 import { camelCase, snakeCase } from 'tiny-case';
 
 import { Flags, Maybe, SetFlag, ToggleDefault, UnsetFlag } from './util/types';
@@ -62,10 +62,10 @@ function deepPartial(schema: any) {
 }
 
 const deepHas = (obj: any, p: string) => {
-  const path = [...normalizePath(p)];
+  const path = [...(expr as any).normalizePath(p) as string[]];
   if (path.length === 1) return path[0] in obj;
   let last = path.pop()!;
-  let parent = getter(join(path), true)(obj);
+  let parent = expr.getter(expr.join(path), true)(obj);
   return !!(parent && last in parent);
 };
 
@@ -441,7 +441,7 @@ export default class ObjectSchema<
   }
 
   from(from: string, to: keyof TIn, alias?: boolean) {
-    let fromGetter = getter(from, true);
+    let fromGetter = expr.getter(from, true);
 
     return this.transform((obj) => {
       if (!obj) return obj;

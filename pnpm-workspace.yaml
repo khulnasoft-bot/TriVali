@@ -1,0 +1,3 @@
+# This repo is a single package (not a pnpm workspace).
+# The file exists to stop pnpm from traversing up to a broken ~/pnpm-workspace.yaml.
+packages: []

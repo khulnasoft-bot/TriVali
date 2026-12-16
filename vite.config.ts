@@ -4,11 +4,12 @@ import dts from 'vite-plugin-dts';
 
 export default defineConfig({
   build: {
+    outDir: 'lib',
     lib: {
       entry: resolve(__dirname, 'src/index.ts'),
       name: 'Trivali',
       formats: ['es', 'cjs'],
-      fileName: (format) => `index.${format === 'es' ? 'esm' : format}.js`,
+      fileName: (format) => (format === 'es' ? 'index.mjs' : 'index.cjs'),
     },
     rollupOptions: {
       external: ['property-expr', 'tiny-case', 'toposort', 'type-fest'],

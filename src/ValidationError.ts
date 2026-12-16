@@ -108,8 +108,11 @@ export default class ValidationError extends Error {
     this.errors = errorNoStack.errors;
     this.inner = errorNoStack.inner;
 
-    if (Error.captureStackTrace) {
-      Error.captureStackTrace(this, ValidationError);
+    const ErrorWithStack = Error as typeof Error & {
+      captureStackTrace?: (target: object, ctor?: Function) => void;
+    };
+    if (ErrorWithStack.captureStackTrace) {
+      ErrorWithStack.captureStackTrace(this, ValidationError);
     }
   }
 

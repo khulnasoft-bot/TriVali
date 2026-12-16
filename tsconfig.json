@@ -1,6 +1,6 @@
 {
-  "extends": "@khulnasoft/style-guide/typescript",
   "compilerOptions": {
+    "types": [],
     "target": "ES2020",           // ✅ Modern JavaScript target
     "lib": ["ES2020"],           // ✅ Modern library support
     "module": "ESNext",           // ✅ Modern module output
@@ -13,7 +13,10 @@
     "outDir": "lib",             // ✅ Output to lib/
     "rootDir": "src",             // ✅ Source in src/
     "strictFunctionTypes": true,    // ✅ Strict function types
-    "allowSyntheticDefaultImports": true // ✅ Modern import behavior
+    "allowSyntheticDefaultImports": true, // ✅ Modern import behavior
+    "exactOptionalPropertyTypes": false,
+    "noUncheckedIndexedAccess": false,
+    "noFallthroughCasesInSwitch": true
   },
   "include": ["src/**/*.ts"],     // ✅ Include all source files
   "exclude": ["node_modules", "lib", "test"] // ✅ Exclude build/output
