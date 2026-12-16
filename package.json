@@ -28,7 +28,6 @@
     "format:check": "prettier --check \"src/**/*.{ts,js}\" \"test/**/*.{ts,js}\" \"*.{json,md,yml,yaml,mjs,ts}\"",
     "precommit": "lint-staged",
     "toc": "doctoc README.md --github",
-    "release": "rollout",
     "build": "rm -rf lib && pnpm vite build && pnpm toc",
     "prepublishOnly": "pnpm build"
   },
@@ -47,10 +46,6 @@
     "url": "https://github.com/khulnasoft-bot/trivali/issues"
   },
   "homepage": "https://github.com/khulnasoft-bot/trivali",
-  "release": {
-    "conventionalCommits": true,
-    "publishDir": "lib"
-  },
   "prettier": {
     "singleQuote": true,
     "trailingComma": "all"
@@ -62,8 +57,6 @@
     ]
   },
   "devDependencies": {
-    "@4c/cli": "^4.0.4",
-    "@4c/rollout": "^4.0.2",
     "@babel/cli": "^7.22.9",
     "@babel/core": "^7.22.9",
     "@babel/preset-typescript": "^7.22.5",
@@ -80,7 +73,6 @@
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-ts-expect": "^2.1.0",
     "eslint-plugin-typescript": "^0.14.0",
-    "hookem": "^2.0.1",
     "lint-staged": "^13.2.3",
     "minimatch": "^10.1.1",
     "prettier": ">=3.0.0 <4",
