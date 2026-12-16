@@ -19,17 +19,19 @@
   ],
   "sideEffects": false,
   "scripts": {
-    "test": "pnpm lint && pnpm testonly",
+    "build": "vite build",
+    "clean": "rm -rf lib",
+    "docs": "doctoc README.md --github",
+    "lint": "eslint src test",
+    "typecheck": "tsc --noEmit",
+    "test": "pnpm run lint && pnpm run typecheck && pnpm run testonly",
     "testonly": "vitest run",
     "test-sync": "vitest run --project sync",
     "tdd": "vitest --project async",
-    "lint": "eslint src test",
-    "typecheck": "tsc --noEmit",
+    "format": "prettier --write \"src/**/*.{ts,js}\" \"test/**/*.{ts,js}\" \"*.{json,md,yml,yaml,mjs,ts}\"",
     "format:check": "prettier --check \"src/**/*.{ts,js}\" \"test/**/*.{ts,js}\" \"*.{json,md,yml,yaml,mjs,ts}\"",
     "precommit": "lint-staged",
-    "toc": "doctoc README.md --github",
-    "build": "rm -rf lib && pnpm vite build && pnpm toc",
-    "prepublishOnly": "pnpm build"
+    "prepublishOnly": "pnpm run build"
   },
   "repository": {
     "type": "git",
@@ -51,17 +53,10 @@
     "trailingComma": "all"
   },
   "lint-staged": {
-    "*.{js,json,css,md}": [
-      "prettier --write",
-      "git add"
-    ]
+    "*.{js,json,css,md,ts,yml,yaml}": "prettier --write"
   },
   "devDependencies": {
-    "@babel/cli": "^7.22.9",
-    "@babel/core": "^7.22.9",
-    "@babel/preset-typescript": "^7.22.5",
     "@standard-schema/spec": "^1.1.0",
-    "@types/minimatch": "^6.0.0",
     "@typescript-eslint/eslint-plugin": "^5.62.0",
     "@typescript-eslint/parser": "^5.62.0",
     "doctoc": "^2.2.1",
@@ -74,7 +69,6 @@
     "eslint-plugin-ts-expect": "^2.1.0",
     "eslint-plugin-typescript": "^0.14.0",
     "lint-staged": "^13.2.3",
-    "minimatch": "^10.1.1",
     "prettier": ">=3.0.0 <4",
     "synchronous-promise": "^2.0.17",
     "typescript": "^4.9.5",
@@ -89,5 +83,11 @@
     "toposort": "^2.0.2",
     "type-fest": "^2.19.0"
   },
-  "packageManager": "pnpm@8.15.7"
+  "packageManager": "pnpm@8.15.7",
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }
