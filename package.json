@@ -1,7 +1,7 @@
 {
   "name": "trivali",
   "version": "1.0.0",
-  "description": "Dead simple Object schema validation",
+  "description": "TypeScript-first schema validation and parsing library for runtime data validation, transformation, and type inference.",
   "main": "./lib/index.cjs",
   "module": "./lib/index.mjs",
   "types": "./lib/index.d.ts",
@@ -89,5 +89,21 @@
   },
   "publishConfig": {
     "access": "public"
-  }
+  },
+  "keywords": [
+    "schema",
+    "validation",
+    "validator",
+    "parse",
+    "parsing",
+    "transform",
+    "typescript",
+    "runtime-validation",
+    "data-validation",
+    "object-schema",
+    "type-inference",
+    "standard-schema",
+    "form-validation",
+    "input-validation"
+  ]
 }

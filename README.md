@@ -1,11 +1,21 @@
 # TriVali
 
-TriVali is a TypeScript-first schema library for parsing, transforming, and validating values at runtime.
+TriVali is a TypeScript-first schema validation library for parsing, transforming, and validating runtime data with static type inference.
 
 <a aria-label="NPM version" href="https://www.npmjs.com/package/trivali"><img alt="npm version" src="https://img.shields.io/npm/v/trivali.svg?style=flat-square&labelColor=000000"></a>
 <a aria-label="License" href="https://github.com/khulnasoft-bot/TriVali/blob/master/LICENSE"><img alt="license" src="https://img.shields.io/npm/l/trivali.svg?style=flat-square&labelColor=000000"></a>
 <a aria-label="CI status" href="https://github.com/khulnasoft-bot/TriVali/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/khulnasoft-bot/TriVali/ci.yml?branch=master&style=flat-square&labelColor=000000"></a>
 <a aria-label="TypeScript" href="https://www.typescriptlang.org/"><img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-ready-0074c1.svg?style=flat-square&labelColor=000000"></a>
+
+## Features
+
+- Runtime schema validation for objects, strings, numbers, booleans, dates, arrays, tuples, and mixed values
+- Parse/coerce input (`cast`, `validate`) or validate without coercion (`strict` mode)
+- TypeScript type inference with `InferType<typeof schema>`
+- Sync and async validation (`validateSync` / `validate`)
+- Custom tests, transforms, refs, and conditional schemas (`when`)
+- Standard Schema v1 support (`~standard`) for ecosystem interop
+- ESM and CommonJS package exports
 
 ## Install
 
@@ -45,6 +55,19 @@ const user = await userSchema.validate({
 
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
+- [Usage](#usage)
+  - [Parse and validate](#parse-and-validate)
+  - [TypeScript](#typescript)
+  - [Standard Schema (v1)](#standard-schema-v1)
+  - [Custom validation](#custom-validation)
+  - [Error handling](#error-handling)
+- [Compatibility](#compatibility)
+- [Troubleshooting](#troubleshooting)
+- [API reference](#api-reference)
+- [License](#license)
+
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 - [Usage](#usage)
